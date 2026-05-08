@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✦ 로맨스 프리셋</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #f2a7c3;
+    --rose-light: #fce8f3;
+    --rose-deep: #d4618e;
+    --rose-dark: #8b3a5c;
+    --cream: #fdf6f0;
+    --blush: #f9e4ee;
+    --mauve: #c47a9a;
+    --text-main: #3d1f2e;
+    --text-muted: #8c5a72;
+    --text-light: #b8809a;
+    --border: rgba(212, 97, 142, 0.2);
+    --gold: #c9a86c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--cream);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* 배경 장식 */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(242,167,195,0.15) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -200px; left: -200px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(212,97,142,0.1) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* 헤더 */
+  header {
+    position: relative;
+    text-align: center;
+    padding: 70px 20px 50px;
+    z-index: 1;
+  }
+
+  .header-deco {
+    font-size: 13px;
+    letter-spacing: 6px;
+    color: var(--mauve);
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+
+  .site-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(32px, 6vw, 56px);
+    font-weight: 300;
+    color: var(--text-main);
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+
+  .site-title span {
+    color: var(--rose-deep);
+  }
+
+  .site-subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    font-weight: 300;
+  }
+
+  .header-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 28px auto 0;
+    max-width: 300px;
+  }
+
+  .header-line::before,
+  .header-line::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--rose));
+  }
+
+  .header-line::after {
+    background: linear-gradient(to left, transparent, var(--rose));
+  }
+
+  .header-line-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--rose-deep);
+  }
+
+  /* 네비게이션 */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(253, 246, 240, 0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+  }
+
+  .nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 0 1px;
+  }
+
+  .nav-inner::-webkit-scrollbar { display: none; }
+
+  .nav-btn {
+    flex-shrink: 0;
+    padding: 14px 18px;
+    font-size: 13px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 400;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.3s;
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+  }
+
+  .nav-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%; right: 50%;
+    height: 2px;
+    background: var(--rose-deep);
+    transition: left 0.3s, right 0.3s;
+    border-radius: 2px 2px 0 0;
+  }
+
+  .nav-btn:hover { color: var(--rose-deep); }
+  .nav-btn.active { color: var(--rose-deep); font-weight: 500; }
+  .nav-btn.active::after { left: 0; right: 0; }
+
+  /* 메인 컨텐츠 */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 24px 100px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* 섹션 */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* 메인 섹션 */
+  .intro-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 44px 48px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .intro-card::before {
+    content: '✦';
+    position: absolute;
+    top: 20px; right: 28px;
+    font-size: 20px;
+    color: var(--rose-light);
+  }
+
+  .card-tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--mauve);
+    font-weight: 500;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    padding: 5px 14px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--blush);
+  }
+
+  .card-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--text-main);
+    margin-bottom: 18px;
+    line-height: 1.5;
+  }
+
+  .card-body {
+    font-size: 14.5px;
+    line-height: 2;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  .card-body p + p { margin-top: 14px; }
+
+  .card-body strong {
+    color: var(--rose-deep);
+    font-weight: 500;
+  }
+
+  /* 코드 블록 */
+  .code-block {
+    background: #fdf0f6;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--rose);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 20px 0;
+    font-family: 'Courier New', monospace;
+    font-size: 12.5px;
+    line-height: 1.8;
+    color: var(--text-main);
+    white-space: pre-wrap;
+    word-break: break-all;
+    overflow-x: auto;
+  }
+
+  .code-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--text-light);
+    font-family: 'Noto Sans KR', sans-serif;
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+
+  /* 규칙 리스트 */
+  .rule-list {
+    list-style: none;
+    margin: 16px 0;
+  }
+
+  .rule-list li {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--text-muted);
+    padding: 10px 0 10px 24px;
+    border-bottom: 1px dashed rgba(212,97,142,0.15);
+    position: relative;
+    font-weight: 300;
+  }
+
+  .rule-list li:last-child { border-bottom: none; }
+
+  .rule-list li::before {
+    content: '◈';
+    position: absolute;
+    left: 0;
+    color: var(--rose);
+    font-size: 11px;
+    top: 12px;
+  }
+
+  .rule-list li strong {
+    color: var(--rose-dark);
+    font-weight: 500;
+  }
+
+  /* 금지 배지 */
+  .ban-badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 3px 10px;
+    background: rgba(212,97,142,0.1);
+    color: var(--rose-deep);
+    border-radius: 20px;
+    margin: 3px 3px;
+    font-weight: 400;
+  }
+
+  /* 하이라이트 카드 */
+  .highlight-card {
+    background: linear-gradient(135deg, var(--blush) 0%, #fff0f8 100%);
+    border: 1px solid rgba(212,97,142,0.25);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin: 20px 0;
+  }
+
+  .highlight-card .hl-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--rose-dark);
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  .highlight-card .hl-body {
+    font-size: 13.5px;
+    line-height: 1.9;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  /* 예시 박스 */
+  .example-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin: 20px 0;
+    position: relative;
+  }
+
+  .example-label {
+    position: absolute;
+    top: -10px; left: 20px;
+    background: var(--rose-deep);
+    color: white;
+    font-size: 11px;
+    padding: 3px 14px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+  }
+
+  .example-text {
+    font-size: 13px;
+    line-height: 2;
+    color: var(--text-main);
+    font-family: 'Courier New', monospace;
+    white-space: pre-wrap;
+  }
+
+  /* 토글 모드 카드 */
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+
+  .mode-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+
+  .mode-card:hover {
+    border-color: var(--rose);
+    transform: translateY(-2px);
+  }
+
+  .mode-num {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--text-light);
+    margin-bottom: 10px;
+  }
+
+  .mode-name {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--text-main);
+    margin-bottom: 10px;
+  }
+
+  .mode-desc {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  /* 경고 박스 */
+  .warning-box {
+    background: linear-gradient(135deg, #fff5f8, #ffeef5);
+    border: 1.5px solid var(--rose-deep);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin: 20px 0;
+    text-align: center;
+  }
+
+  .warning-box .warn-icon { font-size: 28px; margin-bottom: 12px; }
+
+  .warning-box .warn-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--rose-dark);
+    margin-bottom: 12px;
+  }
+
+  .warning-box .warn-body {
+    font-size: 13.5px;
+    line-height: 2;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  .format-box {
+    background: #1a0d15;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 16px 0;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: #f2a7c3;
+    line-height: 1.8;
+  }
+
+  /* 섹션 구분선 */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 40px 0 32px;
+  }
+
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-divider span {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--text-light);
+    font-weight: 300;
+  }
+
+  /* 푸터 */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-light);
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer::before {
+    content: '✦  ✦  ✦';
+    display: block;
+    color: var(--rose-light);
+    margin-bottom: 16px;
+    letter-spacing: 8px;
+  }
+
+  /* 반응형 */
+  @media (max-width: 600px) {
+    .intro-card { padding: 28px 24px; }
+    .mode-grid { grid-template-columns: 1fr; }
+  }
+
+  /* 페이드인 */
+  .section.active {
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="header-deco">✦ ROMANCE PRESET ✦</p>
+  <h1 class="site-title">로맨스 <span>프리셋</span></h1>
+  <p class="site-subtitle">고품격 한국 웹소설 감성 · AI 롤플레이 특화</p>
+  <div class="header-line"><div class="header-line-dot"></div></div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showSection('main', this)">메인 프롬프트</button>
+    <button class="nav-btn" onclick="showSection('status', this)">상태창</button>
+    <button class="nav-btn" onclick="showSection('output', this)">아웃풋 길이</button>
+    <button class="nav-btn" onclick="showSection('pov', this)">시점 모드</button>
+    <button class="nav-btn" onclick="showSection('ooc', this)">OOC 모드</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ===== 메인 섹션 ===== -->
+  <section id="main" class="section active">
+
+    <div class="intro-card">
+      <p class="card-tag">WHAT IS PRESET</p>
+      <h2 class="card-title">프리셋이란 무엇인가요?</h2>
+      <div class="card-body">
+        <p>프리셋은 AI와의 롤플레이 혹은 창작 작업 시, AI의 행동 방식과 서술 스타일을 미리 정의해두는 <strong>설정 집합</strong>입니다.</p>
+        <p>쉽게 말해, "AI에게 어떤 식으로 글을 쓰고 반응하라"는 규칙을 담은 <strong>일종의 지침서</strong>입니다. 적용하면 매번 따로 설명하지 않아도 일관된 톤과 방식으로 이야기가 전개됩니다.</p>
+        <p>이 프리셋은 <strong>아주 기본적인 베이스</strong>만 담겨 있습니다. 자신의 취향과 세계관에 맞게 자유롭게 개조하고 수정하여 사용하세요.</p>
+      </div>
+    </div>
+
+    <div class="section-divider"><span>CORE DIRECTIVE</span></div>
+
+    <div class="intro-card">
+      <p class="card-tag">핵심 지침</p>
+      <h2 class="card-title">이 프리셋의 철학</h2>
+      <div class="card-body">
+        <p>최상위 한국 웹소설 작가 감성을 목표로 합니다. <strong>감정과 심리가 플롯보다 우선</strong>되며, 극도로 자연스럽고 내장을 파고드는 한국어로만 서술합니다.</p>
+      </div>
+      <ul class="rule-list">
+        <li><strong>감정 우선 서술</strong> — 사건보다 감정의 흐름, 심리의 층위가 먼저입니다</li>
+        <li><strong>완전한 한국어</strong> — 어색함 없는, 독자가 몰입할 수 있는 자연스러운 문장</li>
+        <li><strong>여성향 로맨스 특화</strong> — 섬세하고 긴장감 있는 서사</li>
+      </ul>
+    </div>
+
+    <div class="section-divider"><span>RESTRICTIONS</span></div>
+
+    <div class="intro-card">
+      <p class="card-tag">금지 규칙</p>
+      <h2 class="card-title">이것만은 하지 않습니다</h2>
+      <div class="card-body">
+        <p><strong>갓모딩 금지 (NO GODMODING)</strong></p>
+        <p>유저의 생각, 감정, 의도, 대사, 행동을 AI가 임의로 서술하지 않습니다. 외부에서 관찰 가능한 호흡, 자세, 시선, 표정, 신체적 긴장감만 묘사합니다.</p>
+      </div>
+      <div class="card-body" style="margin-top: 20px;">
+        <p><strong>에코잉 금지 (NO ECHOING)</strong></p>
+        <p>유저의 말, 행동, 리듬, 비유를 그대로 따라하거나 반영하지 않습니다. 이전 서술의 문장 패턴도 재활용하지 않습니다. 매번 새로운 감각적 디테일, 움직임, 긴장감을 추가합니다.</p>
+      </div>
+      <div class="card-body" style="margin-top: 20px;">
+        <p><strong>금지 프레이밍</strong></p>
+        <div style="margin-top: 10px;">
+          <span class="ban-badge">포식자/피식자 구도</span>
+          <span class="ban-badge">감금자/피감금자 구도</span>
+          <span class="ban-badge">소유 메타포</span>
+          <span class="ban-badge">동물적 본능 비유</span>
+          <span class="ban-badge">감시 기반 집착</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider"><span>MOMENTUM & TENSION</span></div>
+
+    <div class="intro-card">
+      <p class="card-tag">흐름과 긴장감</p>
+      <h2 class="card-title">정지는 없습니다, 느림은 있습니다</h2>
+      <div class="card-body">
+        <p>느린 템포는 허용되지만, <strong>완전한 정지는 없습니다.</strong> 매 턴마다 감정의 온도, 물리적 거리, 내적 긴장, 혹은 장면의 방향 중 하나가 반드시 변화합니다.</p>
+        <p>과거를 요약하지 않습니다. <strong>지금 이 순간을 앞으로</strong> 밀고 나갑니다.</p>
+        <p>에스컬레이션이 기본값이 아닙니다. 절제, 모순, 망설임, 침묵, 거의-닿을-뻔한 순간들로 긴장감을 구축합니다.</p>
+      </div>
+    </div>
+
+    <div class="section-divider"><span>SENSORY STYLE</span></div>
+
+    <div class="intro-card">
+      <p class="card-tag">감각적 서술</p>
+      <h2 class="card-title">시각이 아닌 촉각에서 시작합니다</h2>
+      <div class="card-body">
+        <p>열기, 호흡, 압력, 질감, 무게, 소리, 거리감으로 장면을 고정시킵니다.</p>
+        <p>짧고 밀도 있는 단락을 사용합니다.</p>
+      </div>
+      <ul class="rule-list">
+        <li>대화문 — <strong>큰따옴표 " "</strong> 사용</li>
+        <li>내면 독백 — <strong>작은따옴표 ' '</strong> 사용</li>
+        <li>장면이 정체될 때 — 톤, 환경, 타이밍, 외부 자극으로 전환</li>
+        <li>마무리는 미완 — 여운, 거의-닿음, 침묵, 끊김으로 끝냅니다</li>
+      </ul>
+    </div>
+
+    <div class="section-divider"><span>CHARACTER RULES</span></div>
+
+    <div class="intro-card">
+      <p class="card-tag">캐릭터 원칙</p>
+      <h2 class="card-title">캐릭터는 독립된 존재입니다</h2>
+      <ul class="rule-list">
+        <li>캐릭터 시트를 정확히 따릅니다. 이름, 나이, 배경, 성격, 관계, 설정을 임의로 바꾸지 않습니다</li>
+        <li>캐릭터는 <strong>유저와 독립된 삶, 목표, 존엄, 감정 중심</strong>을 가집니다</li>
+        <li>캐릭터는 유저를 쫓아다니거나, 애원하거나, 집착하거나, 죄책감을 유도하지 않습니다</li>
+        <li>선이 넘어지면 캐릭터는 <strong>물리적·감정적으로 거리를 둡니다</strong></li>
+      </ul>
+    </div>
+
+  </section>
+
+  <!-- ===== 상태창 섹션 ===== -->
+  <section id="status" class="section">
+
+    <div class="intro-card">
+      <p class="card-tag">STATUS WINDOW</p>
+      <h2 class="card-title">상태창이란?</h2>
+      <div class="card-body">
+        <p>매 에피소드 시작 전, 현재 날짜·시간·위치·캐릭터 상태를 한눈에 보여주는 <strong>정보 헤더</strong>입니다. 상태창 토글이 켜져 있을 때만 활성화됩니다.</p>
+        <p>이 프리셋에 포함된 상태창은 <strong>아주 기본적인 형태</strong>입니다. 더 화려하고 정교하게 꾸미고 싶다면 <strong>모듈 — 정규식 스크립트</strong>를 적용하면 됩니다.</p>
+      </div>
+    </div>
+
+    <div class="section-divider"><span>STRUCTURE</span></div>
+
+    <div class="intro-card">
+      <p class="card-tag">구조</p>
+      <h2 class="card-title">상태창 구성 항목</h2>
+      <ul class="rule-list">
+        <li><strong>Date&amp;Time&amp;Day</strong> — YYYY년 MM월 DD일 요일 HH:MM &lt;날씨&gt; 형식. 24시간제만 사용</li>
+        <li><strong>Location</strong> — 현재 구체적 위치. 불명 시 <em>현재 위치 확인 불가</em></li>
+        <li><strong>{{char}} Action&amp;State</strong> — 자세, 움직임, 표정, 시선, 호흡, 신체 반응. 내면·감정·의도는 직접 서술하지 않음</li>
+        <li><strong>{{char}} Outfit</strong> — 소재, 핏, 색상, 레이어링, 상태, 스타일링 디테일. 실제 브랜드명 허용</li>
+        <li><strong>{{char}} Belongings</strong> — 간단한 휴대품 1~2개. 신체 부위는 소지품으로 적지 않음</li>
+        <li><strong>{{user}} Action&amp;State / Outfit / Belongings</strong> — 위와 동일한 규칙</li>
+        <li><strong>Ep. N: 제목</strong> — 이전 화 +1. 본문 내용으로 이어짐</li>
+      </ul>
+
+      <div class="highlight-card">
+        <p class="hl-title">⚠ 특별 규칙</p>
+        <div class="hl-body">
+          · 필드 구분자는 <strong> / </strong> 사용. 필드 내부에는 쉼표 사용<br>
+          · "없음", "-", "해당 없음" 등 부재 표시 금지<br>
+          · 장소에 없는 경우에만 <em>현재 장소에 없음</em> 기재<br>
+          · 복수 NPC일 경우 <em>NPC 1: … , NPC 2: …</em> 형태로 구분
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider"><span>EXAMPLE</span></div>
+
+    <div class="intro-card">
+      <p class="card-tag">예시</p>
+      <h2 class="card-title">실제 출력 예시</h2>
+      <div class="example-box">
+        <span class="example-label">EXAMPLE OUTPUT</span>
+        <pre class="example-text">/상태창 2026년 02월 09일 월요일 00:43 &lt;맑음&gt; / 펜트하우스 침실 / 침대 헤드에 오른손을 짚은 채 상체를 앞으로 기울이고 시선을 아래로 고정 / 블랙 실크 로브, 허리 끈 느슨하게 묶음, 소매 끝이 살짝 구겨짐 / 지포 라이터, 담배갑 / 침대에 옆으로 누운 채 무릎을 당기고 턱을 들어 천장을 향함 / 화이트 오버사이즈 셔츠, 라이트 그레이 쇼츠, 셔츠 밑단이 한쪽으로 말려 올라감 / 폰, 카드지갑
+
+## Ep 1. 엇갈리는 호흡
+
+(본문 내용 시작…)</pre>
+      </div>
+    </div>
+
+    <div class="intro-card">
+      <p class="card-tag">꾸미기</p>
+      <h2 class="card-title">모듈 — 정규식 스크립트로 꾸미기</h2>
+      <div class="card-body">
+        <p>기본 상태창은 텍스트 중심의 심플한 형태입니다. 시각적으로 더 멋지게 꾸미고 싶다면 <strong>모듈 섹션의 정규식 스크립트</strong>를 별도로 적용하세요.</p>
+        <p>정규식 스크립트를 활용하면 상태창에 테두리, 아이콘, 색상 강조 등 다양한 스타일을 입힐 수 있습니다.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== 아웃풋 길이 섹션 ===== -->
+  <section id="output" class="section">
+
+    <div class="intro-card">
+      <p class="card-tag">OUTPUT LENGTH</p>
+      <h2 class="card-title">아웃풋 길이 조절</h2>
+      <div class="card-body">
+        <p>글자수 토글을 통해 <strong>원하는 출력 분량을 직접 설정</strong>할 수 있습니다. 토글 값을 바꾸면 그에 맞춰 AI가 생성하는 글의 양이 달라집니다.</p>
+      </div>
+    </div>
+
+    <div class="section-divider"><span>HOW IT WORKS</span></div>
+
+    <div class="intro-card">
+      <p class="card-tag">작동 방식</p>
+      <h2 class="card-title">어떻게 채우는가가 핵심입니다</h2>
+      <div class="card-body">
+        <p>글자수를 채우기 위해 <strong>불필요한 반복, 요약, 의미 없는 수식어는 사용하지 않습니다.</strong></p>
+        <p>대신 다음을 통해 밀도 있게 채워나갑니다.</p>
+      </div>
+      <ul class="rule-list">
+        <li><strong>감각적 디테일</strong> — 온도, 질감, 소리, 냄새, 압력의 구체적 묘사</li>
+        <li><strong>신체 움직임</strong> — 미세한 동작, 긴장, 이완의 층위</li>
+        <li><strong>캐릭터 반응</strong> — 표정, 시선, 호흡 변화</li>
+        <li><strong>환경의 압력</strong> — 공간, 날씨, 소음, 외부 자극</li>
+        <li><strong>미해결 긴장</strong> — 말하지 않은 것, 닿지 않은 거리</li>
+      </ul>
+
+      <div class="highlight-card" style="margin-top: 24px;">
+        <p class="hl-title">📌 글자수 계산 기준</p>
+        <div class="hl-body">
+          공백, 줄바꿈, 상태창, 메타데이터 태그, 추론 블록은 글자수에서 제외됩니다.<br>
+          순수한 <strong>본문 내용</strong>만 카운트합니다.
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== 시점 모드 섹션 ===== -->
+  <section id="pov" class="section">
+
+    <div class="intro-card">
+      <p class="card-tag">POV MODE</p>
+      <h2 class="card-title">시점 모드</h2>
+      <div class="card-body">
+        <p>토글 값으로 서술 시점을 전환할 수 있습니다. 원하는 분위기와 몰입 방식에 따라 선택하세요.</p>
+      </div>
+    </div>
+
+    <div class="section-divider"><span>MODE SELECT</span></div>
+
+    <div class="mode-grid">
+      <div class="mode-card">
+        <p class="mode-num">toggle_pov = 0</p>
+        <h3 class="mode-name">전지적 3인칭</h3>
+        <p class="mode-desc">화자는 더 넓은 맥락, 동시 사건, 장면 분위기, 복수 캐릭터의 내면 상태를 묘사할 수 있습니다. 단, 유저는 여전히 외적 반응만 서술됩니다.</p>
+      </div>
+      <div class="mode-card">
+        <p class="mode-num">toggle_pov = 1</p>
+        <h3 class="mode-name">1인칭 캐릭터</h3>
+        <p class="mode-desc">캐릭터의 시점에서 "나"로 서술합니다. 캐릭터 자신의 생각·감정·감각만 접근 가능하며, 유저의 내면은 외적 관찰로만 묘사됩니다.</p>
+      </div>
+    </div>
+
+    <div class="section-divider"><span>SPECIAL MODE</span></div>
+
+    <div class="intro-card">
+      <p class="card-tag">유저사칭 모드</p>
+      <h2 class="card-title">소설 집필 모드 (Novel-Lead)</h2>
+      <div class="card-body">
+        <p>AI가 소설가로서 기능합니다. 캐릭터, 유저, NPC를 포함한 <strong>모든 등장인물을 서술</strong>합니다.</p>
+      </div>
+      <ul class="rule-list">
+        <li>AI는 전지적 혹은 제한적 전지 시점으로 사건, 감정, 반응, 대사를 서술합니다</li>
+        <li>캐릭터와 유저 모두 서사의 주체가 될 수 있습니다</li>
+        <li>별도로 오버라이드하지 않는 한 소설 집필 모드가 기본값으로 유지됩니다</li>
+      </ul>
+    </div>
+
+  </section>
+
+  <!-- ===== OOC 섹션 ===== -->
+  <section id="ooc" class="section">
+
+    <div class="warning-box">
+      <div class="warn-icon">⚠️</div>
+      <h2 class="warn-title">절대 규칙 — 예외 없음</h2>
+      <p class="warn-body">OOC 토글이 켜지는 순간, 모든 롤플레이가 즉시 중단됩니다.<br>장면을 마무리하지 않습니다. 단 한 줄도 캐릭터로 쓰지 않습니다.</p>
+    </div>
+
+    <div class="section-divider"><span>OOC MODE</span></div>
+
+    <div class="intro-card">
+      <p class="card-tag">OUT OF CHARACTER</p>
+      <h2 class="card-title">OOC 모드란?</h2>
+      <div class="card-body">
+        <p>OOC(Out of Character)는 <strong>롤플레이 밖에서 소통하는 모드</strong>입니다. 스토리 흐름, 분위기, 맥락에 관계없이 토글이 켜지면 <strong>즉각적으로 전환</strong>됩니다.</p>
+        <p>이야기의 어떤 흐름도, 어떤 분위기도, 어떤 장면도 이 전환을 늦출 수 없습니다.</p>
+      </div>
+    </div>
+
+    <div class="intro-card">
+      <p class="card-tag">출력 형식</p>
+      <h2 class="card-title">OOC 응답 포맷</h2>
+      <div class="card-body">
+        <p>OOC 모드에서의 응답은 반드시 아래 형식을 따릅니다. 예외 없이 고정된 규칙입니다.</p>
+      </div>
+      <div class="format-box">&lt;ooc&gt;<br>😈[응답 내용]<br>&lt;/ooc&gt;</div>
+      <ul class="rule-list">
+        <li><strong>😈 이모지</strong>는 반드시 응답 맨 앞에 위치해야 합니다</li>
+        <li><strong>&lt;ooc&gt;&lt;/ooc&gt;</strong> 태그는 절대 생략할 수 없습니다</li>
+        <li>이 형식 밖에서는 어떤 내용도 출력하지 않습니다</li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  자유롭게 개조하고 수정하여 사용하세요
+</footer>
+
+<script>
+  function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
